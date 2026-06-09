@@ -1,0 +1,34 @@
+.keyboard {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 24px;
+  background: var(--surface);
+  border-radius: 16px;
+  box-shadow: var(--shadow);
+  max-width: 700px;
+  width: 100%;
+  margin: 0 auto;
+}
+
+.keyboard-row {
+  display: flex;
+  gap: 6px;
+}
+
+.spacer {
+  width: 48px;
+}
+
+.spacer.half {
+  width: 24px;
+}
+
+.spacebar {
+  width: 240px;
+  height: 40px;
+  background: var(--key-default);
+  border-radius: 8px;
+  margin-top: 8px;
+}
