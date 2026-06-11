@@ -81,8 +81,23 @@ function gameReducer(state, action) {
 
       const newHistory = [
         ...state.history,
-        { step, wpm: score.wpm, accuracy: score.accuracy, date: new Date().toISOString() }
-      ].slice(-50)
+        {
+          step,
+          wpm: score.wpm,
+          accuracy: score.accuracy,
+          characters: score.characters,
+          errors: score.errors,
+          timeTaken: score.timeTaken,
+          date: new Date().toLocaleString('en-US', {
+            month: 'short',
+            day: 'numeric',
+            year: 'numeric',
+            hour: 'numeric',
+            minute: '2-digit',
+            hour12: true
+          })
+        }
+      ]
 
       return {
         ...state,
@@ -93,6 +108,12 @@ function gameReducer(state, action) {
         currentView: 'results',
       }
     }
+
+    case 'ADD_TO_HISTORY':
+      return {
+        ...state,
+        history: [...state.history, action.entry]
+      }
 
     case 'CANCEL_GAME':
       return { ...state, gameState: null, currentView: 'steps' }

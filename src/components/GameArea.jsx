@@ -5,7 +5,7 @@ import { calculateWPM, calculateAccuracy } from '../utils/calculateScore'
 import Keyboard from './Keyboard'
 import './GameArea.css'
 
-const GAME_DURATION = 10
+const GAME_DURATION = 30
 
 function GameArea() {
   const { state, dispatch } = useGame()
@@ -161,6 +161,25 @@ function GameArea() {
     setTimerKey(prev => prev + 1)
   }, [state.selectedStep])
 
+  const buildScoreEntry = () => ({
+    step: state.selectedStep,
+    wpm: calculateWPM(charsTypedRef.current, GAME_DURATION * 1000),
+    accuracy: charsTypedRef.current > 0
+      ? calculateAccuracy(charsTypedRef.current - errorsRef.current, charsTypedRef.current)
+      : 100,
+    characters: charsTypedRef.current,
+    errors: errorsRef.current,
+    timeTaken: GAME_DURATION,
+    date: new Date().toLocaleString('en-US', {
+      month: 'short',
+      day: 'numeric',
+      year: 'numeric',
+      hour: 'numeric',
+      minute: '2-digit',
+      hour12: true
+    })
+  })
+
   if (state.currentView !== 'game') return null
   if (exercises.length === 0) return null
 
@@ -265,6 +284,7 @@ function GameArea() {
                 className="btn btn-primary"
                 onClick={() => {
                   if (overlayRef.current) overlayRef.current.style.display = 'none'
+                  dispatch({ type: 'ADD_TO_HISTORY', entry: buildScoreEntry() })
                   restartGame()
                 }}
               >
@@ -274,6 +294,7 @@ function GameArea() {
                 className="btn btn-secondary"
                 onClick={() => {
                   if (overlayRef.current) overlayRef.current.style.display = 'none'
+                  dispatch({ type: 'ADD_TO_HISTORY', entry: buildScoreEntry() })
                   dispatch({ type: 'SET_VIEW', view: 'steps' })
                 }}
               >
