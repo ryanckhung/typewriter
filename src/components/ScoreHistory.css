@@ -79,3 +79,72 @@
   margin-bottom: 16px;
   padding: 16px 8px 8px 8px;
 }
+
+.reset-bottom {
+  display: flex;
+  justify-content: center;
+  margin-top: 32px;
+  padding-bottom: 16px;
+}
+
+.btn-reset {
+  font-family: 'Nunito', system-ui, sans-serif;
+  font-weight: 600;
+  font-size: 0.875rem;
+  padding: 0;
+  border: none;
+  background: transparent;
+  color: var(--error);
+  cursor: pointer;
+  transition: all 0.2s ease-out;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.btn-reset:hover {
+  text-decoration: underline;
+}
+
+.confirm-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 200;
+}
+
+.confirm-dialog {
+  text-align: center;
+  padding: 32px 40px;
+  max-width: 360px;
+}
+
+.confirm-dialog p {
+  font-size: 1.125rem;
+  color: var(--text-primary);
+  margin-bottom: 4px;
+}
+
+.confirm-hint {
+  font-size: 0.875rem !important;
+  color: var(--text-secondary) !important;
+  margin-bottom: 20px !important;
+}
+
+.confirm-actions {
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+}
+
+.btn-danger {
+  background: var(--error) !important;
+  color: white !important;
+}
+
+.btn-danger:hover {
+  background: #ef4444 !important;
+}

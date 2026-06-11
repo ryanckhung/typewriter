@@ -23,19 +23,21 @@ function StepSelect() {
           <h2>Choose Your Level</h2>
         </header>
 
-        <div className="tabs">
-          <button
-            className={`tab-btn ${activeTab === 'play' ? 'active' : ''}`}
-            onClick={() => setActiveTab('play')}
-          >
-            Play
-          </button>
-          <button
-            className={`tab-btn ${activeTab === 'scores' ? 'active' : ''}`}
-            onClick={() => setActiveTab('scores')}
-          >
-            Scores
-          </button>
+        <div className="tabs-row">
+          <div className="tabs">
+            <button
+              className={`tab-btn ${activeTab === 'play' ? 'active' : ''}`}
+              onClick={() => setActiveTab('play')}
+            >
+              Play
+            </button>
+            <button
+              className={`tab-btn ${activeTab === 'scores' ? 'active' : ''}`}
+              onClick={() => setActiveTab('scores')}
+            >
+              Scores
+            </button>
+          </div>
         </div>
 
         {activeTab === 'play' && (

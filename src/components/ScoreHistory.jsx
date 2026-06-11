@@ -1,10 +1,12 @@
+import { useState } from 'react'
 import { useGame } from '../context/GameContext'
 import { LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, Legend, ResponsiveContainer } from 'recharts'
 import './ScoreHistory.css'
 
 function ScoreHistory() {
-  const { state } = useGame()
+  const { state, dispatch } = useGame()
   const { history } = state
+  const [showResetConfirm, setShowResetConfirm] = useState(false)
 
   if (history.length === 0) {
     return (
@@ -133,6 +135,38 @@ function ScoreHistory() {
           </div>
         )
       })}
+
+      <div className="reset-bottom">
+        <button
+          className="btn btn-reset"
+          onClick={() => setShowResetConfirm(true)}
+        >
+          ↻ Reset All
+        </button>
+      </div>
+
+      {showResetConfirm && (
+        <div className="confirm-overlay" onClick={() => setShowResetConfirm(false)}>
+          <div className="confirm-dialog card" onClick={(e) => e.stopPropagation()}>
+            <p>Are you sure?</p>
+            <p className="confirm-hint">This cannot be undone.</p>
+            <div className="confirm-actions">
+              <button className="btn btn-secondary" onClick={() => setShowResetConfirm(false)}>
+                Cancel
+              </button>
+              <button
+                className="btn btn-primary btn-danger"
+                onClick={() => {
+                  dispatch({ type: 'CLEAR_HISTORY' })
+                  setShowResetConfirm(false)
+                }}
+              >
+                Reset
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   )
 }

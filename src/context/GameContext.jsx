@@ -115,6 +115,13 @@ function gameReducer(state, action) {
         history: [...state.history, action.entry]
       }
 
+    case 'CLEAR_HISTORY':
+      return {
+        ...state,
+        history: [],
+        bestScores: {}
+      }
+
     case 'CANCEL_GAME':
       return { ...state, gameState: null, currentView: 'steps' }
 
