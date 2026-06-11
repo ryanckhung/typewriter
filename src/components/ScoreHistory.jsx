@@ -1,5 +1,5 @@
 import { useGame } from '../context/GameContext'
-import { LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer } from 'recharts'
+import { LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, Legend, ResponsiveContainer } from 'recharts'
 import './ScoreHistory.css'
 
 function ScoreHistory() {
@@ -22,8 +22,6 @@ function ScoreHistory() {
 
   const levels = Object.keys(grouped).map(Number).sort((a, b) => a - b)
 
-  const levelColors = { 1: '#6366F1', 2: '#4ADE80', 3: '#F97316', 4: '#EC4899' }
-
   return (
     <div className="score-history">
       {levels.map(level => {
@@ -31,6 +29,8 @@ function ScoreHistory() {
         const chartData = entries.map((entry, i) => ({
           attempt: i + 1,
           wpm: entry.wpm,
+          characters: entry.characters,
+          errors: entry.errors,
           accuracy: entry.accuracy,
           date: entry.date,
         }))
@@ -41,25 +41,62 @@ function ScoreHistory() {
 
             {entries.length >= 2 && (
               <div className="level-chart card">
-                <ResponsiveContainer width="100%" height={180}>
+                <ResponsiveContainer width="100%" height={200}>
                   <LineChart data={chartData} margin={{ top: 8, right: 16, bottom: 8, left: 0 }}>
                     <CartesianGrid strokeDasharray="3 3" stroke="#E2E8F0" />
                     <XAxis
                       dataKey="attempt"
                       tick={{ fontSize: 11, fill: '#64748B' }}
                     />
-                    <YAxis tick={{ fontSize: 11, fill: '#64748B' }} />
+                    <YAxis
+                      yAxisId="left"
+                      tick={{ fontSize: 11, fill: '#4ADE80' }}
+                    />
+                    <YAxis
+                      yAxisId="right"
+                      orientation="right"
+                      tick={{ fontSize: 11, fill: '#6366F1' }}
+                    />
                     <Tooltip
-                      formatter={(value) => [`${value} WPM`, 'WPM']}
+                      formatter={(value, name) => {
+                        if (name === 'wpm') return [`${value} WPM`]
+                        if (name === 'characters') return [`${value} chars`]
+                        if (name === 'errors') return [`${value}`]
+                        return [value]
+                      }}
                       labelFormatter={(label) => `Attempt ${label}`}
                     />
+                    <Legend />
                     <Line
+                      yAxisId="left"
+                      type="monotone"
+                      dataKey="characters"
+                      name="Characters"
+                      stroke="#4ADE80"
+                      strokeWidth={2}
+                      dot={{ r: 3, fill: '#4ADE80' }}
+                      activeDot={{ r: 5 }}
+                    />
+                    <Line
+                      yAxisId="right"
                       type="monotone"
                       dataKey="wpm"
-                      stroke={levelColors[level] || '#6366F1'}
+                      name="WPM"
+                      stroke="#6366F1"
                       strokeWidth={2}
-                      dot={{ r: 4 }}
-                      activeDot={{ r: 6 }}
+                      dot={{ r: 3, fill: '#6366F1' }}
+                      activeDot={{ r: 5 }}
+                    />
+                    <Line
+                      yAxisId="right"
+                      type="monotone"
+                      dataKey="errors"
+                      name="Errors"
+                      stroke="#F87171"
+                      strokeWidth={1.5}
+                      strokeDasharray="5 5"
+                      dot={{ r: 3, fill: '#F87171' }}
+                      activeDot={{ r: 5 }}
                     />
                   </LineChart>
                 </ResponsiveContainer>
