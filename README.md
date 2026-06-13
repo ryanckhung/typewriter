@@ -1,0 +1,1 @@
+This tool use OpenCode + MiniMax-M2.7 + DeepSeek V4 Pro to develope.
