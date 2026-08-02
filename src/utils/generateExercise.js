@@ -77,7 +77,7 @@ export function generateExercise(step) {
         ['t', 'y'], ['y', 'u'], ['u', 'i'], ['i', 'o'], ['o', 'p'],
       ]).slice(0, 6)
       topPairs.forEach(pair => exercises.push(pair))
-      const combos = ['the', 'for', 'top', 'wet', 'pep', 'you', 'are', 'out', 'old', 'new']
+      const combos = ['the', 'for', 'top', 'wet', 'pep', 'you', 'are', 'out', 'old', 'how']
       shuffle(combos).slice(0, 8).forEach(word => {
         exercises.push(word.split(''))
       })
