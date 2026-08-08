@@ -50,61 +50,120 @@ function randomChoice(array) {
   return array[Math.floor(Math.random() * array.length)]
 }
 
-export function generateExercise(step) {
+export function generateExercise(step, keepMax = false) {
   switch (step) {
     case 1: {
       const exercises = []
-      const pairs = [
+      // Stage 1: two-key pairs
+      const pairs = shuffle([
+        ['a', 's'], ['s', 'd'], ['d', 'f'], ['f', 'g'], ['g', 'h'],
+        ['h', 'j'], ['j', 'k'], ['k', 'l'], ['l', ';'],
+      ]).slice(0, 4)
+      pairs.forEach(pair => exercises.push(pair))
+      const crossPairs = shuffle([
         ['f', 'j'], ['d', 'k'], ['s', 'l'], ['a', ';'],
-        ['f', 'd'], ['j', 'k'], ['a', 's'], ['l', ';'],
-        ['f', 'k'], ['d', 'j'], ['s', 'l'], ['a', ';'],
+        ['g', 'h'], ['f', 'k'], ['d', 'j'], ['a', 'l'],
+      ]).slice(0, 4)
+      crossPairs.forEach(pair => exercises.push(pair))
+      // Stage 2: three-letter words (home row only)
+      const threeChar = [
+        'ask', 'sad', 'dad', 'add', 'all', 'gas',
+        'had', 'has', 'lad', 'ash', 'ads', 'gag',
+        'hag', 'jag', 'lag', 'sag', 'gal', 'fad',
       ]
-      const singles = shuffle(HOME_ROW)
-      singles.forEach(char => exercises.push([char]))
-      shuffle(pairs).slice(0, 6).forEach(pair => exercises.push(pair))
-      shuffle(pairs).slice(0, 4).forEach(pair => {
-        exercises.push([...pair, randomChoice(HOME_ROW)])
+      shuffle(threeChar).slice(0, 10).forEach(word => {
+        exercises.push(word.split(''))
       })
-      return shuffle(exercises)
+      // Loop mode: keep practicing the hardest stage (3-key words) — never drop back to 2-key
+      if (keepMax) {
+        return shuffle(threeChar).slice(0, 10).map(word => word.split(''))
+      }
+      return exercises
     }
 
     case 2: {
       const exercises = []
-      TOP_ROW.forEach(char => exercises.push([char]))
-      HOME_ROW.forEach(char => exercises.push([char]))
+      // Stage 1: two-key pairs
       const topPairs = shuffle([
         ['q', 'w'], ['w', 'e'], ['e', 'r'], ['r', 't'],
         ['t', 'y'], ['y', 'u'], ['u', 'i'], ['i', 'o'], ['o', 'p'],
-      ]).slice(0, 6)
+      ]).slice(0, 4)
       topPairs.forEach(pair => exercises.push(pair))
-      const combos = ['the', 'for', 'top', 'wet', 'pep', 'you', 'are', 'out', 'old', 'how']
-      shuffle(combos).slice(0, 8).forEach(word => {
+      const crossPairs = shuffle([
+        ['a', 'q'], ['s', 'w'], ['d', 'e'], ['f', 'r'], ['f', 't'],
+        ['g', 't'], ['h', 'y'], ['h', 'u'], ['j', 'i'], ['k', 'o'], ['l', 'p'],
+      ]).slice(0, 4)
+      crossPairs.forEach(pair => exercises.push(pair))
+      // Stage 2: three-letter words (home + top rows only)
+      const threeChar = [
+        'the', 'for', 'top', 'wet', 'pep', 'you', 'are', 'out',
+        'old', 'how', 'art', 'ask', 'day', 'eat', 'see', 'red',
+      ]
+      shuffle(threeChar).slice(0, 10).forEach(word => {
         exercises.push(word.split(''))
       })
-      return shuffle(exercises)
+      // Stage 3: four-letter words (home + top rows only)
+      const fourChar = [
+        'away', 'date', 'door', 'draw', 'drop', 'fast',
+        'fire', 'flag', 'food', 'free', 'gold', 'good',
+      ]
+      shuffle(fourChar).slice(0, 6).forEach(word => {
+        exercises.push(word.split(''))
+      })
+      // Stage 4: five-letter words (home + top rows only)
+      const fiveChar = [
+        'after', 'apple', 'arrow', 'happy', 'house', 'light',
+        'great', 'paper', 'hello', 'floor', 'first',
+      ]
+      shuffle(fiveChar).slice(0, 4).forEach(word => {
+        exercises.push(word.split(''))
+      })
+      // Loop mode: keep practicing the hardest stage (5-key words) — never drop back to 2-key
+      if (keepMax) {
+        return shuffle(fiveChar).slice(0, 4).map(word => word.split(''))
+      }
+      return exercises
     }
 
     case 3: {
       const exercises = []
-      BOTTOM_ROW.forEach(char => exercises.push([char]))
+      // Stage 1: two-key pairs
       const bottomPairs = shuffle([
         ['z', 'x'], ['x', 'c'], ['c', 'v'], ['v', 'b'],
         ['b', 'n'], ['n', 'm'], ['m', 'n'], ['z', 'c'],
       ]).slice(0, 4)
       bottomPairs.forEach(pair => exercises.push(pair))
+      const crossPairs = shuffle([
+        ['a', 'z'], ['s', 'x'], ['d', 'c'], ['f', 'v'], ['f', 'b'],
+        ['g', 'b'], ['h', 'n'], ['h', 'm'], ['j', 'm'],
+      ]).slice(0, 4)
+      crossPairs.forEach(pair => exercises.push(pair))
+      // Stage 2: three-letter words
       const threeChar = [
-        'cat', 'dog', 'sun', 'run', 'fun', 'big', 'red', 'top',
-        'map', 'cup', 'bed', 'box', 'bus', 'car', 'egg', 'hat',
-        'the', 'and', 'for', 'not', 'you', 'all', 'can', 'her',
+        'and', 'can', 'all', 'bad', 'bag', 'cab', 'fan', 'gas',
+        'had', 'has', 'jam', 'lab', 'mad', 'man', 'sad', 'van',
       ]
-      shuffle(threeChar).slice(0, 12).forEach(word => {
+      shuffle(threeChar).slice(0, 10).forEach(word => {
         exercises.push(word.split(''))
       })
-      const words = ['quiet', 'jumps', 'boxer', 'frozen', 'climb', 'brown', 'dream']
-      shuffle(words).slice(0, 6).forEach(word => {
+      // Stage 3: four-letter words
+      const fourChar = [
+        'band', 'hand', 'land', 'sand', 'back', 'cash',
+        'dash', 'mash', 'clan', 'clam', 'glad',
+      ]
+      shuffle(fourChar).slice(0, 6).forEach(word => {
         exercises.push(word.split(''))
       })
-      return shuffle(exercises)
+      // Stage 4: five-letter words
+      const fiveChar = ['flash', 'smash', 'snack', 'slack', 'shall', 'small', 'glass']
+      shuffle(fiveChar).slice(0, 4).forEach(word => {
+        exercises.push(word.split(''))
+      })
+      // Loop mode: keep practicing the hardest stage (5-key words) — never drop back to 2-key
+      if (keepMax) {
+        return shuffle(fiveChar).slice(0, 4).map(word => word.split(''))
+      }
+      return exercises
     }
 
     case 4: {

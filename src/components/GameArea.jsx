@@ -101,7 +101,7 @@ function GameArea() {
       if (currentIndex + 1 >= currentExercise.length) {
         setCurrentIndex(0)
         if (exerciseIndex + 1 >= exercises.length) {
-          setExercises(generateExercise(state.selectedStep))
+          setExercises(generateExercise(state.selectedStep, true))
           setExerciseIndex(0)
         } else {
           setExerciseIndex(exerciseIndex + 1)
